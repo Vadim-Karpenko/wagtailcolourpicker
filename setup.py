@@ -8,7 +8,7 @@ from wagtailcolourpicker import __version__
 
 
 install_requires = [
-    'wagtail>=6,<7'
+    'wagtail>=6,<8'
 ]
 
 documentation_extras = [
@@ -56,8 +56,8 @@ setup(
         'Framework :: Django',
         'Framework :: Django :: 4.2',
         'Framework :: Wagtail',
-        'Framework :: Wagtail :: 4',
-        'Framework :: Wagtail :: 5',
+        'Framework :: Wagtail :: 6',
+        'Framework :: Wagtail :: 7',
         'Topic :: Internet :: WWW/HTTP :: Site Management',
     ],
 )
