@@ -33,7 +33,9 @@
  form.colour-form input[type='radio']:checked + label {
      box-shadow: 0 0 4px 2px rgba(0, 0, 0, 0.40);
  }
-
+ form.colour-form button[type="submit"] {
+   margin-top: 20px;
+ }
  .Draftail-ToolbarButton[name^="COLOUR_"],
  .Draftail-ToolbarButton[name^="BACKGROUND_COLOUR_"] {
      display: none;
