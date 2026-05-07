@@ -14,11 +14,16 @@ SETTINGS_DEFAULTS = {
     ],
     'COLOURS': {
         'black': '#000000',
-        'white': '#ffffff'
+        'white': '#ffffff',
+        'blue': 'blue',
+        'red':'red',
+        'green':'green'
     },
     'BACKGROUND_COLOURS': {
         'yellow': '#ffff00',
-        'cyan': '#00ffff'
+        'cyan': '#00ffff',
+        'white': '#ffffff',
+        'black': '#000000'
     }
 }
 

@@ -155,8 +155,3 @@ WAGTAILCOLOURPICKER_COLOURS = {
    'green':'green'
 }
 
-WAGTAILCOLOURPICKER_BACKGROUND_COLOURS = {
-    'yellow': '#ffff00',
-    'cyan': '#00ffff',
-    'white':'#FFFFFF'
-}
