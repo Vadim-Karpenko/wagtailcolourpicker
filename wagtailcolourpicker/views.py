@@ -1,7 +1,25 @@
 from wagtail.admin.modal_workflow import render_modal_workflow
 
 from wagtailcolourpicker.forms import ColourForm
-from wagtailcolourpicker.utils.colour import get_feature_name_list, get_feature_name_upper
+from wagtailcolourpicker.utils.colour import (
+    get_choice_name_from_feature_name,
+    get_feature_name_list,
+    get_feature_name_upper,
+)
+
+
+def get_initial_form_data(request):
+    return {
+        'text_colour': get_choice_name_from_feature_name(
+            request.GET.get('text_feature'),
+            'text',
+        ),
+        'background_colour': get_choice_name_from_feature_name(
+            request.GET.get('background_feature'),
+            'background',
+        ),
+    }
+
 
 def chooser(request):
     if request.method == 'POST':
@@ -33,7 +51,7 @@ def chooser(request):
                 }
             )
     else:
-        form = ColourForm()
+        form = ColourForm(initial=get_initial_form_data(request))
 
     return render_modal_workflow(
         request, 'colourpicker/chooser/chooser.html', None,

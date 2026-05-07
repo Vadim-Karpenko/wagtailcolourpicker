@@ -1,5 +1,5 @@
 # The app itself
 -e .
-wagtail<6
+wagtail~=6.0
 mock
 # psycopg2-binary

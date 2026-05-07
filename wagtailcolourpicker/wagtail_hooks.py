@@ -21,7 +21,7 @@ def register_admin_urls():
 def insert_editor_js():
     chooser_url = reverse('wagtailcolourpicker:chooser')
     js_includes = format_html(
-        "<script>window.chooserUrls.combinedColourChooser = '{0}';</script>",
+        "<script>window.chooserUrls = window.chooserUrls || {{}}; window.chooserUrls.combinedColourChooser = '{0}';</script>",
         chooser_url,
     )
     return js_includes

@@ -8,7 +8,7 @@ from wagtailcolourpicker import __version__
 
 
 install_requires = [
-    'wagtail>=4,<6'
+    'wagtail>=6,<7'
 ]
 
 documentation_extras = [

@@ -1,5 +1,4 @@
-{% load wagtailimages_tags %}
-{% load i18n %}
+{% load i18n wagtailadmin_tags %}
 {% trans "Choose colours" as title_str %}
 {% trans "Pick text and/or background colour. Leave a field empty to clear that style." as subtitle_str %}
 {% include "wagtailadmin/shared/header.html" with title=title_str subtitle=subtitle_str merged=1 %}
@@ -10,10 +9,20 @@
             {% csrf_token %}
             <ul class="fields">
                 {% for field in form %}
-                    {% include "wagtailadmin/shared/field_as_li.html" with field=field %}
+                    <li>{% formattedfield field %}</li>
                 {% endfor %}
+                <li>
+                    <button
+                        type="submit"
+                        class="button button-longrunning"
+                        data-controller="w-progress"
+                        data-action="w-progress#activate"
+                    >
+                        {% icon name="spinner" %}
+                        <em data-w-progress-target="label">{% trans 'Select' %}</em>
+                    </button>
+                </li>
             </ul>
-            <button type="submit" class="button  button-longrunning"><span class="icon icon-spinner"></span><em>{% trans 'Select' %}</em></button>
         </form>
     </section>
 </div>

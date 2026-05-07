@@ -3,6 +3,11 @@ var EditorState = window.DraftJS.EditorState;
 var Modifier = window.DraftJS.Modifier;
 var RichUtils = window.DraftJS.RichUtils;
 
+function getActiveColourStyle(editorState, prefix) {
+    const currentStyle = editorState.getCurrentInlineStyle().toArray();
+    return currentStyle.find((style) => style.indexOf(prefix) === 0) || null;
+}
+
 class CombinedColourSource extends React.Component {
 
     constructor(props) {
@@ -13,10 +18,16 @@ class CombinedColourSource extends React.Component {
     }
 
     componentDidMount() {
+        const { editorState } = this.props;
+
         $(document.body).on('hidden.bs.modal', this.onClose);
 
         this.workflow = ModalWorkflow({
             url: window.chooserUrls.combinedColourChooser,
+            urlParams: {
+                text_feature: getActiveColourStyle(editorState, 'COLOUR_'),
+                background_feature: getActiveColourStyle(editorState, 'BACKGROUND_COLOUR_'),
+            },
             onload: COLOURPICKER_CHOOSER_MODAL_ONLOAD_HANDLERS,
             responses: {
                 colourChosen: this.onChosen
@@ -54,6 +65,12 @@ class CombinedColourSource extends React.Component {
         );
 
         const currentStyle = editorState.getCurrentInlineStyle();
+        const shouldApplyTextColor = selection.isCollapsed()
+            ? toggledTextColor && !currentStyle.has(toggledTextColor)
+            : toggledTextColor;
+        const shouldApplyBackgroundColor = selection.isCollapsed()
+            ? toggledBackgroundColor && !currentStyle.has(toggledBackgroundColor)
+            : toggledBackgroundColor;
 
         if (selection.isCollapsed()) {
             nextEditorState = allFeaturedColors.reduce((state, color) => {
@@ -64,14 +81,14 @@ class CombinedColourSource extends React.Component {
             }, nextEditorState);
         }
 
-        if (toggledTextColor && !currentStyle.has(toggledTextColor)) {
+        if (shouldApplyTextColor) {
             nextEditorState = RichUtils.toggleInlineStyle(
                 nextEditorState,
                 toggledTextColor
             );
         }
 
-        if (toggledBackgroundColor && !currentStyle.has(toggledBackgroundColor)) {
+        if (shouldApplyBackgroundColor) {
             nextEditorState = RichUtils.toggleInlineStyle(
                 nextEditorState,
                 toggledBackgroundColor
@@ -98,4 +115,3 @@ window.draftail.registerPlugin({
     type: 'TEXTANDBACKGROUNDCOLOUR',
     source: CombinedColourSource,
 });
-

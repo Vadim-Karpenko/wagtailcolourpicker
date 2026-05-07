@@ -17,9 +17,11 @@ STYLE_TYPES = {
     },
 }
 
+
 def get_feature_name(name, style_type='text'):
     feature = '%s_%s' % (STYLE_TYPES[style_type]['feature_prefix'], name)
     return feature
+
 
 def get_colours(style_type='text'):
     style_config = STYLE_TYPES[style_type]
@@ -29,14 +31,28 @@ def get_colours(style_type='text'):
 def get_colour_choices(style_type='text'):
     return tuple(get_colours(style_type).items())
 
+
 def get_feature_name_upper(name, style_type='text'):
     return get_feature_name(name, style_type).upper()
+
+
+def get_choice_name_from_feature_name(feature_name, style_type='text'):
+    if not feature_name:
+        return None
+
+    for name in get_colours(style_type).keys():
+        if get_feature_name_upper(name, style_type) == feature_name:
+            return name
+
+    return None
+
 
 def get_feature_name_list(style_type='text'):
     return [
         get_feature_name_upper(name, style_type)
         for name in get_colours(style_type).keys()
     ]
+
 
 def register_color_feature(name, colour, features, style_type='text'):
     style_config = STYLE_TYPES[style_type]
@@ -79,6 +95,7 @@ def register_color_feature(name, colour, features, style_type='text'):
 def register_all_colour_features(features, style_type='text'):
     for name, colour in get_colours(style_type).items():
         register_color_feature(name, colour, features, style_type)
+
 
 def get_list_colour_features_name(style_type='text'):
     """
