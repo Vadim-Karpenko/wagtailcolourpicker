@@ -3,14 +3,21 @@ Wagtail Colour Picker
 
 A colour picker for Wagtail's DraftJS editor.
 
-( A rewrite of this document is still in progress because before this colour picker was not working with Wagtail > 2.  I have got it work up to version Wagtail 4.x )
+Branch support
+--------------
+
+- ``main`` should work with Wagtail 6 and Wagtail 7
+- ``wagtail5`` should work with Wagtail 5
+
+The old ``master`` branch was renamed to ``main`` and the old GitHub
+``master`` branch has been deleted.
 
 Installation
 ------------
 
 .. code:: bash
 
-   pip install git+https://github.com/Vadim-Karpenko/wagtailcolourpicker.git@master
+   pip install git+https://github.com/webquest-nz/wagtailcolourpicker.git@main
 
 Setup
 -----
@@ -73,7 +80,7 @@ Clone the repo
 
 .. code:: bash
 
-    $ git clone https://github.com/AccentDesign/wagtailcolourpicker.git
+    $ git clone https://github.com/webquest-nz/wagtailcolourpicker.git
 
 Run the docker container
 

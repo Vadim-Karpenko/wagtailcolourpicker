@@ -31,7 +31,7 @@ setup(
     long_description_content_type='text/x-rst',
     author='Stuart George',
     author_email='stuart@accentdesign.co.uk',
-    url='https://github.com/AccentDesign/wagtailcolourpicker/',
+    url='https://github.com/webquest-nz/wagtailcolourpicker/',
     download_url='https://pypi.org/project/wagtailcolourpicker/',
     license='MIT',
     packages=find_packages(include=['wagtailcolourpicker', 'wagtailcolourpicker.*']),
