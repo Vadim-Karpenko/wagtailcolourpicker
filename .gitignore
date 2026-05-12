@@ -7,8 +7,12 @@
 .tox
 **__pycache__**
 *.pyc
+.codex
+.venvs
 /dist/
 /docs/_build/
 /htmlcov/
 /node_modules/
+/example/example.db
+/wagtailcolourpicker/node_modules/
 /wagtailcolourpicker.egg-info/

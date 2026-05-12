@@ -1,7 +1,7 @@
-const React = window.React;
-const EditorState = window.DraftJS.EditorState;
-const Modifier = window.DraftJS.Modifier;
-const RichUtils = window.DraftJS.RichUtils;
+var React = window.React;
+var EditorState = window.DraftJS.EditorState;
+var Modifier = window.DraftJS.Modifier;
+var RichUtils = window.DraftJS.RichUtils;
 
 class TextColourSource extends React.Component {
 
